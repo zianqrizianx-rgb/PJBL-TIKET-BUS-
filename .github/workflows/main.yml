@@ -14,7 +14,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Compile C++ menjadi EXE
-        run: g++ main.cpp -o PemesananBus.exe
+        run: g++ main.cpp -o PemesananBus.exe -static -static-libgcc -static-libstdc++
 
       - name: Menyimpan file EXE
         uses: actions/upload-artifact@v4
