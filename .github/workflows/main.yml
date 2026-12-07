@@ -1,0 +1,23 @@
+name: Build Program Pemesanan Bus EXE
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Mengambil kode dari GitHub
+        uses: actions/checkout@v4
+
+      - name: Compile C++ menjadi EXE
+        run: g++ main.cpp -o PemesananBus.exe
+
+      - name: Menyimpan file EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: Program-Pemesanan-Bus
+          path: PemesananBus.exe
